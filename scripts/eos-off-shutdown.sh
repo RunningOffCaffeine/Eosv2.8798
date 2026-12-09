@@ -35,9 +35,9 @@ try:
  target=float(t["target"])
  if state not in ("standby", "complete", "cancelled", "error"):
   raise ValueError("active print state: " + str(state))
- if temp > 50 or target > 0:
+ if temp > 75 or target > 0:
   raise ValueError("hotend still hot or heater enabled (%.1f C, target %.1f C)" % (temp,target))
- print("[EOS OFF] Safety check OK: no print and hotend <=50C.")
+ print("[EOS OFF] Safety check OK: no print and hotend <=75C.")
 except (ValueError,KeyError,TypeError) as ex:
  print("[EOS OFF] ERROR: printer not safe for shutdown: " + str(ex),file=sys.stderr)
  sys.exit(1)
