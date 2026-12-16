@@ -1,0 +1,15 @@
+[Unit]
+Description=EOS event-driven Spoolman macro agent
+After=moonraker.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/printer_data/config/services/eos_spoolman.py
+Restart=on-failure
+RestartSec=5
+Nice=10
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=default.target
