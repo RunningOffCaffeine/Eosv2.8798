@@ -202,8 +202,8 @@ def main():
     parser.add_argument('action', choices=['status', 'preflight', 'arm', 'cancel', 'probe'])
     args = parser.parse_args()
     delay = int(os.environ.get('EOS_HS103_DELAY', '240'))
-    if not 180 <= delay <= 900:
-        raise Unsafe('EOS_HS103_DELAY must be between 180 and 900 seconds')
+    if not 60 <= delay <= 900:
+        raise Unsafe('EOS_HS103_DELAY must be between 60 and 900 seconds')
     plug = HS103(os.environ.get('EOS_HS103_IP', ''), delay,
                  os.environ.get('EOS_HS103_EXPECTED_MAC', ''))
     info = plug.validate_device()
